@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation"
 import Header from "@/components/header"
 import Footer from "@/components/footer"
 import WhatsAppButton from "@/components/whatsapp-button"
+import AnnouncementBar from "@/components/promo/announcement-bar"
 
 /**
  * Landing pages built for standalone Google Ads campaigns. They keep the
@@ -34,7 +35,13 @@ const NO_FOOTER_ROUTES = [
 /** Routes that render their own fully standalone page with no site chrome at all. */
 const BARE_ROUTES = ["/thank-you", "/es/gracias"]
 
-export default function ConditionalChrome({ children }: { children: ReactNode }) {
+export default function ConditionalChrome({
+  children,
+  promoActive = false,
+}: {
+  children: ReactNode
+  promoActive?: boolean
+}) {
   const pathname = usePathname()
   const isBare = BARE_ROUTES.includes(pathname)
   const hideFooter = NO_FOOTER_ROUTES.includes(pathname)
@@ -46,6 +53,7 @@ export default function ConditionalChrome({ children }: { children: ReactNode })
 
   return (
     <>
+      {promoActive && <AnnouncementBar locale={locale} />}
       <Header locale={locale} />
       <main>{children}</main>
       {!hideFooter && <Footer locale={locale} />}

@@ -11,6 +11,10 @@ import ReviewsPreview from "@/components/home/reviews-preview"
 import Gallery from "@/components/home/gallery"
 import LocationHours from "@/components/home/location-hours"
 import MobileActionBar from "@/components/mobile-action-bar"
+import PromoHero from "@/components/promo/promo-hero"
+import { isPromoActive } from "@/config/promo"
+
+export const revalidate = 3600
 
 export const metadata: Metadata = pageMetadata({
   title:
@@ -24,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
 export default function HomePage() {
   return (
     <>
-      <Hero />
+      {isPromoActive() ? <PromoHero /> : <Hero />}
       <Features />
       <EmergencyBanner />
       <ServicesPreview />

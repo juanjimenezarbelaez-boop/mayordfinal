@@ -10,6 +10,7 @@ export type Locale = "en" | "es"
  */
 export const ROUTE_PAIRS: [string, string][] = [
   ["/", "/es"],
+  ["/december-special", "/es/especial-diciembre"],
   ["/tires", "/es/llantas"],
   ["/services", "/es/servicios"],
   ["/about", "/es/nosotros"],
