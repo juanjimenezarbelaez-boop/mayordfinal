@@ -1,6 +1,10 @@
 import type { Metadata } from "next"
 import { Work_Sans, Lexend, Space_Grotesk } from "next/font/google"
 import ConditionalChrome from "@/components/conditional-chrome"
+import { isPromoActive } from "@/config/promo"
+
+// Re-render hourly so the promo bar and hero turn off on their own after PROMO_END.
+export const revalidate = 3600
 import HtmlLangSetter from "@/components/html-lang-setter"
 import CookieConsent from "@/components/consent/cookie-consent"
 import { consentBootstrapScript } from "@/lib/consent"
@@ -87,7 +91,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         {/* End Google Tag Manager (noscript) */}
         <script {...jsonLdProps(localBusinessSchema())} />
         <HtmlLangSetter />
-        <ConditionalChrome>{children}</ConditionalChrome>
+        <ConditionalChrome promoActive={isPromoActive()}>{children}</ConditionalChrome>
         <CookieConsent />
       </body>
     </html>

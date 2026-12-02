@@ -11,6 +11,10 @@ import ReviewsPreview from "@/components/home/reviews-preview"
 import Gallery from "@/components/home/gallery"
 import LocationHours from "@/components/home/location-hours"
 import MobileActionBar from "@/components/mobile-action-bar"
+import PromoHero from "@/components/promo/promo-hero"
+import { isPromoActive } from "@/config/promo"
+
+export const revalidate = 3600
 
 export const metadata: Metadata = pageMetadata({
   title: "Mayo RD Tire Shop | Llantas Nuevas y Usadas en Edgewater, MD",
@@ -24,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
 export default function HomeEs() {
   return (
     <>
-      <Hero locale="es" />
+      {isPromoActive() ? <PromoHero locale="es" /> : <Hero locale="es" />}
       <Features locale="es" />
       <EmergencyBanner locale="es" />
       <ServicesPreview locale="es" />
