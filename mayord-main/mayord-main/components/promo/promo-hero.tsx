@@ -55,7 +55,7 @@ export default function PromoHero({
   return (
     <section className="relative overflow-hidden pt-24 pb-28 lg:pt-36 lg:pb-40">
       <Image
-        src="/images/december-special.png"
+        src="/images/december-special-4-tires.png"
         alt={t.alt}
         fill
         priority
